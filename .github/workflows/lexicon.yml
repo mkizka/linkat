@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: mkizka/lex-publish@e65d2b1b5ac79fd074a1aaf0eb59d67162cd9e9f # v2.0.0
+      - uses: mkizka/lex-publish@03dd5b49b8431075716df7226efb642aa2d30b36 # v2.0.1
         with:
           paths: lexicons/blue/linkat
           lint: false
