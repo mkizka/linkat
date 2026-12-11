@@ -1,5 +1,5 @@
 # syntax = docker/dockerfile:1
-FROM node:26.14.0-slim AS base
+FROM node:26.15.0-slim AS base
 WORKDIR /app
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y ca-certificates curl openssl && \
