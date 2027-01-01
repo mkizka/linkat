@@ -33,7 +33,7 @@
     "@atproto/oauth-client-node": "0.5.25",
     "@atproto/oauth-scopes": "0.6.0",
     "@atproto/syntax": "0.8.0",
-    "@bsky/jetstream": "1.0.0",
+    "@bsky/jetstream": "2.0.0",
     "@conform-to/react": "1.21.4",
     "@conform-to/zod": "1.21.4",
     "@emoji-mart/data": "1.2.1",
