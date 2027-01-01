@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@atpassport/client':
-        specifier: 0.2.3
-        version: 0.2.3(react@19.3.1)
+        specifier: 1.0.3
+        version: 1.0.3(react@19.3.1)
       '@atproto-labs/handle-resolver-node':
         specifier: 0.2.21
         version: 0.2.21
@@ -459,8 +459,9 @@ importers:
 
 packages:
 
-  '@atpassport/client@0.2.3':
-    resolution: {integrity: sha512-JwFm5qZb0fOxRVNBxcR3uD9H59z0XhS8PURvcsVIHNP2dE7iyA3QtC9nXhIQbfnwyOFAISnRnwSwC4CINTKljA==}
+  '@atpassport/client@1.0.3':
+    resolution: {integrity: sha512-YZERkxJcVCQ22AV4MsYd9/PTIdOHTIi0sK/ipc60XMrNF09s2vAuMEmzgdAG+ls2z6w5HHTk7HfYigfQw0+63w==}
+    engines: {node: '>=20'}
     peerDependencies:
       react: '>=18.0.0'
     peerDependenciesMeta:
@@ -6647,7 +6648,7 @@ packages:
 
 snapshots:
 
-  '@atpassport/client@0.2.3(react@19.3.1)':
+  '@atpassport/client@1.0.3(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 
