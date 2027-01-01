@@ -336,8 +336,8 @@ importers:
         specifier: 4.0.0
         version: 4.0.0(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       remix-utils:
-        specifier: 10.0.1
-        version: 10.0.1(@standard-schema/spec@1.1.0)(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: 11.1.0
+        version: 11.1.0(@standard-schema/spec@1.1.0)(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       satori:
         specifier: 0.64.3
         version: 0.64.3
@@ -5870,36 +5870,36 @@ packages:
     peerDependencies:
       react-router: '>=7.9.0'
 
-  remix-utils@10.0.1:
-    resolution: {integrity: sha512-9W1j8oJzIEm55PVpN7dZsEnDD1bQ+0nSuUMIk2WoOWZA6XhIHNOTuUH+8MdICYAwaanZse8Z3lKozWNn/u4niA==}
+  remix-utils@11.1.0:
+    resolution: {integrity: sha512-unhV5HGN1wTfEyfwWGvQSoZHyRzhgF+zqt7VLaQvu9qr7WfuBSaRWUooTJ0Y7px+RcSVrBPpfblsCyGdcSw/Jg==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       '@edgefirst-dev/batcher': ^1.0.0
-      '@edgefirst-dev/jwt': ^1.2.0
-      '@edgefirst-dev/server-timing': ^0.0.1
-      '@oslojs/crypto': ^1.0.1
-      '@oslojs/encoding': ^1.1.0
+      '@sdxc/crypto': 2026.12.15
+      '@sdxc/ip': 2026.12.15
+      '@sdxc/jwt': 2026.12.15
+      '@sdxc/result': 2026.10.13
+      '@sdxc/server-timing': 2026.10.13
       '@standard-schema/spec': ^1.0.0
       intl-parse-accept-language: ^1.0.0
-      is-ip: ^5.0.1
       react: '>=19.2.7'
       react-router: ^8.0.0
     peerDependenciesMeta:
       '@edgefirst-dev/batcher':
         optional: true
-      '@edgefirst-dev/jwt':
+      '@sdxc/crypto':
         optional: true
-      '@edgefirst-dev/server-timing':
+      '@sdxc/ip':
         optional: true
-      '@oslojs/crypto':
+      '@sdxc/jwt':
         optional: true
-      '@oslojs/encoding':
+      '@sdxc/result':
+        optional: true
+      '@sdxc/server-timing':
         optional: true
       '@standard-schema/spec':
         optional: true
       intl-parse-accept-language:
-        optional: true
-      is-ip:
         optional: true
       react:
         optional: true
@@ -12562,7 +12562,7 @@ snapshots:
       react-router: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       zod: 4.6.7
 
-  remix-utils@10.0.1(@standard-schema/spec@1.1.0)(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+  remix-utils@11.1.0(@standard-schema/spec@1.1.0)(react-router@8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     optionalDependencies:
       '@standard-schema/spec': 1.1.0
       react: 19.3.1

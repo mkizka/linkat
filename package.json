@@ -74,7 +74,7 @@
     "react-router": "8.5.3",
     "remix-i18next": "8.0.1",
     "remix-toast": "4.0.0",
-    "remix-utils": "10.0.1",
+    "remix-utils": "11.1.0",
     "satori": "0.64.3",
     "tailwind-merge": "3.7.3",
     "zod": "4.6.7"
