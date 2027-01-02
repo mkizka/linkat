@@ -213,8 +213,8 @@ importers:
         specifier: 0.8.0
         version: 0.8.0
       '@bsky/jetstream':
-        specifier: 1.0.0
-        version: 1.0.0(@atproto/lex@0.8.2)
+        specifier: 2.0.0
+        version: 2.0.0(@atproto/lex@0.8.2)
       '@conform-to/react':
         specifier: 1.21.4
         version: 1.21.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -597,20 +597,12 @@ packages:
     resolution: {integrity: sha512-b8k6WEN9XwPU+iJuFUWrpy8wnVeOIQF7rDfNVUwfzoCwatFfTF6LdkaoquPFclIX9qwz6ZY1mNrDu3MlZqZ7Cw==}
     engines: {node: '>=22'}
 
-  '@atproto/lex-cbor@0.1.7':
-    resolution: {integrity: sha512-3v68HO94wbE/2ZNejTSseb4ZkpjayxU4SmGy/s5zfpG8q1mNCvKcu9B1043yO+RCrE5BsOBiaRMituifbPiy3Q==}
-    engines: {node: '>=22'}
-
   '@atproto/lex-client@0.7.3':
     resolution: {integrity: sha512-WscnN+RGM1/XpklrEvj5JmhRpcW1Vm7OO6unDS0l4W1Tyo2xJqx0mXa+IDl+IJgoNtjQplmHNn0+E7SZpd62Lg==}
     engines: {node: '>=22'}
 
   '@atproto/lex-data@0.1.12':
     resolution: {integrity: sha512-6YZEBboH173tn2drWhiTMe1q5bCrkEJXwFOOLWQW0+7RqRn3qdMlo3YzorLE2rBNSkcezXNKGqCaBq+xn5Ylsg==}
-    engines: {node: '>=22'}
-
-  '@atproto/lex-data@0.1.8':
-    resolution: {integrity: sha512-RuCIPXGT9sesyPC0frQgpXGD9egucqRjDRqQ8SPXEp+C6bO6EiXA1cAxNw83F1kpTLhtt6AJUaH/s8u0N7ip7g==}
     engines: {node: '>=22'}
 
   '@atproto/lex-document@0.2.1':
@@ -709,10 +701,6 @@ packages:
 
   '@atproto/syntax@0.8.0':
     resolution: {integrity: sha512-CSpz8dMBY3dRiIPHtsrT6252dfn4AAHFynqhQqQoqKwht++ZD7PbGgrwfbxB5TgkkfeTz0IEOLmNh/gEgkSWDA==}
-    engines: {node: '>=22'}
-
-  '@atproto/ws-client@0.2.1':
-    resolution: {integrity: sha512-HCGkqH/Ksxpgg/xCyIvH5hK6o8Lg2PxcEA790GCEV9MspCZB/xIesHZVgJN0cEvklGe+6pNCOZE1B5kj9q1ONA==}
     engines: {node: '>=22'}
 
   '@atproto/ws-client@0.2.4':
@@ -909,11 +897,11 @@ packages:
   '@borewit/text-codec@0.2.3':
     resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
 
-  '@bsky/jetstream@1.0.0':
-    resolution: {integrity: sha512-YtQYhG6NEo7GevmVhRAUp8koyjoj+zf7u+Mo5/Of8xmHFVGLhHyQ57jck8JTPjizFW59G3fqM1fifMCuHFzL0w==}
+  '@bsky/jetstream@2.0.0':
+    resolution: {integrity: sha512-7ZJbmgEFMTAra3l8WwvI9MvyOA6tqC9e0aiFS0R9T9NSif8IYx7PPlilxJ/sSbIOvMJoPBC78WvkafIUe7MTQg==}
     engines: {node: '>=22.15.0'}
     peerDependencies:
-      '@atproto/lex': ^0.3.0
+      '@atproto/lex': ^0.8.0
 
   '@bufbuild/protobuf@1.10.1':
     resolution: {integrity: sha512-wJ8ReQbHxsAfXhrf9ixl0aYbZorRuOWpBNzm8pL8ftmSxQx/wnJD5Eg861NwJU/czy2VXFIebCeZnZrI9rktIQ==}
@@ -6967,12 +6955,6 @@ snapshots:
       cborg: 4.5.8
       tslib: 2.8.1
 
-  '@atproto/lex-cbor@0.1.7':
-    dependencies:
-      '@atproto/lex-data': 0.1.8
-      cborg: 4.5.8
-      tslib: 2.8.1
-
   '@atproto/lex-client@0.7.3':
     dependencies:
       '@atproto/lex-data': 0.1.12
@@ -6984,12 +6966,6 @@ snapshots:
       - utf-8-validate
 
   '@atproto/lex-data@0.1.12':
-    dependencies:
-      multiformats: 13.4.2
-      tslib: 2.8.1
-      unicode-segmenter: 0.14.5
-
-  '@atproto/lex-data@0.1.8':
     dependencies:
       multiformats: 13.4.2
       tslib: 2.8.1
@@ -7337,13 +7313,6 @@ snapshots:
     dependencies:
       iso-datestring-validator: 2.2.2
       tslib: 2.8.1
-
-  '@atproto/ws-client@0.2.1':
-    dependencies:
-      ws: 8.22.0
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
 
   '@atproto/ws-client@0.2.4':
     dependencies:
@@ -7724,11 +7693,11 @@ snapshots:
 
   '@borewit/text-codec@0.2.3': {}
 
-  '@bsky/jetstream@1.0.0(@atproto/lex@0.8.2)':
+  '@bsky/jetstream@2.0.0(@atproto/lex@0.8.2)':
     dependencies:
       '@atproto/lex': 0.8.2
-      '@atproto/lex-cbor': 0.1.7
-      '@atproto/ws-client': 0.2.1
+      '@atproto/lex-cbor': 0.1.12
+      '@atproto/ws-client': 0.2.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
