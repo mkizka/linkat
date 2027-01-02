@@ -26,6 +26,7 @@ export const identityResolverFactory = ({
     plcDirectoryUrl: env.ATPROTO_PLC_URL,
     handleResolver:
       env.ATPROTO_HANDLE_RESOLVER_URL ?? new AtprotoHandleResolverNode(),
+    safeFetch: globalThis.fetch,
     allowHttp: !isProduction,
   });
   return {
