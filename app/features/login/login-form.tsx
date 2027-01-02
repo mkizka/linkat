@@ -1,4 +1,5 @@
-import { AtPassport, AtPassportIcon, AtPassportUI } from "@atpassport/client";
+import { AtPassport, AtPassportUI } from "@atpassport/client";
+import { AtPassportIcon } from "@atpassport/client/ui";
 import { ensureValidHandle } from "@atproto/syntax";
 import { getFormProps, getInputProps, useForm } from "@conform-to/react";
 import { getZodConstraint, parseWithZod } from "@conform-to/zod/v4";
