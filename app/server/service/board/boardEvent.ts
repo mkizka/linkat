@@ -57,8 +57,7 @@ export const boardEventServiceFactory = ({
 }): IBoardEventService => {
   return {
     async handleBoardCommit(board) {
-      const identity = await identityResolver.resolve(board.ownerDid);
-      await ownerService.syncOwner(board.ownerDid, identity);
+      await ownerService.syncOwnerIfStale(board.ownerDid);
       await boardRepository.save(board);
     },
     async handleEditorSave(board) {

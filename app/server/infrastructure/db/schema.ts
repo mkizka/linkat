@@ -17,6 +17,7 @@ export const ownerTable = pgTable(
     description: text(),
     displayName: text(),
     handle: text(),
+    handleCheckedAt: timestamp({ precision: 3 }),
     active: boolean().notNull().default(true),
     status: text(),
     createdAt: timestamp({ precision: 3 }).notNull().defaultNow(),

@@ -71,6 +71,13 @@
       "when": 1792315629033,
       "tag": "0009_moderation",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798873702472,
+      "tag": "0010_handle_checked_at",
+      "breakpoints": true
     }
   ]
 }

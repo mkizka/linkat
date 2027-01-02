@@ -46,6 +46,7 @@ describe("ownerRepository", () => {
         did,
         ...profile,
         handle: "example.com",
+        handleCheckedAt: expect.any(Date),
         active: true,
         status: null,
         createdAt: expect.any(Date),
@@ -147,8 +148,26 @@ describe("ownerRepository", () => {
         description: "new description",
         displayName: "new display name",
         handle: "new.example.com",
+        handleCheckedAt: expect.any(Date),
         active: false,
         status: "deactivated",
+      });
+    });
+    test("handleが無ければ、ハンドルとその確認日時を変えない", async () => {
+      // arrange
+      const handleCheckedAt = new Date("2000-01-01T00:00:00Z");
+      const existing = await OwnerFactory.create({
+        handle: "old.example.com",
+        handleCheckedAt,
+      });
+      // act
+      const actual = await ownerRepository.updateProfile(asDid(existing.did), {
+        profile: null,
+      });
+      // assert
+      expect(actual).toMatchObject({
+        handle: "old.example.com",
+        handleCheckedAt,
       });
     });
     test("profileがnullなら、プロフィールを空にする", async () => {
@@ -195,6 +214,7 @@ describe("ownerRepository", () => {
       // assert
       expect(actual).toMatchObject({
         handle: "new.example.com",
+        handleCheckedAt: expect.any(Date),
         displayName: "Alice",
       });
     });

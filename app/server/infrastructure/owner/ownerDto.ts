@@ -14,6 +14,7 @@ export type OwnerDto = ProfileDto &
   AccountStateDto & {
     did: Did;
     handle: string | null;
+    handleCheckedAt: Date | null;
     createdAt: Date;
     updatedAt: Date;
   };

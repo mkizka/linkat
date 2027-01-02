@@ -80,6 +80,9 @@ const profileRecord = lexParse(
   }),
 );
 
+const hoursAgo = (hours: number) =>
+  new Date(Date.now() - hours * 60 * 60 * 1000);
+
 const found = (handle: string | null) => ({
   pds: new URL("https://pds.example.com"),
   handle,
@@ -183,9 +186,12 @@ describe("ingesterService", () => {
       );
       expect(rows).toHaveLength(1);
     });
-    test("持ち主の写しが新しくても、ハンドルを解決し直す", async () => {
+    test("ハンドルを確認してから1日を過ぎていれば、ハンドルを解決し直す", async () => {
       // arrange
-      const owner = await OwnerFactory.create({ handle: "old.example.com" });
+      const owner = await OwnerFactory.create({
+        handle: "old.example.com",
+        handleCheckedAt: hoursAgo(25),
+      });
       identityResolver.resolve.mockResolvedValue(found("new.example.com"));
       server.use(
         http.get(
@@ -202,6 +208,45 @@ describe("ingesterService", () => {
       expect(await ownerRepository.findByDid(asDid(owner.did))).toMatchObject({
         handle: "new.example.com",
         displayName: owner.displayName,
+      });
+    });
+    test("ハンドルを確認してから1日以内なら、ハンドルを解決し直さずボードを保存する", async () => {
+      // arrange
+      const owner = await OwnerFactory.create({
+        handle: "old.example.com",
+        handleCheckedAt: hoursAgo(23),
+      });
+      // act
+      await ingesterService.handleBoardCommit({
+        did: asDid(owner.did),
+        record: boardRecord,
+      });
+      // assert
+      expect(identityResolver.resolve).not.toHaveBeenCalled();
+      expect(await ownerRepository.findByDid(asDid(owner.did))).toMatchObject({
+        handle: "old.example.com",
+      });
+      const { rows } = await pool.query(
+        `SELECT * FROM "Board" WHERE "ownerDid" = $1`,
+        [owner.did],
+      );
+      expect(rows).toHaveLength(1);
+    });
+    test("ハンドルがnullなら、確認してから1時間を過ぎていれば解決し直す", async () => {
+      // arrange
+      const owner = await OwnerFactory.create({
+        handle: null,
+        handleCheckedAt: hoursAgo(2),
+      });
+      identityResolver.resolve.mockResolvedValue(found("new.example.com"));
+      // act
+      await ingesterService.handleBoardCommit({
+        did: asDid(owner.did),
+        record: boardRecord,
+      });
+      // assert
+      expect(await ownerRepository.findByDid(asDid(owner.did))).toMatchObject({
+        handle: "new.example.com",
       });
     });
   });
