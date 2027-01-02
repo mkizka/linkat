@@ -14,6 +14,7 @@ type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
 export const toOwnerDto = (row: typeof ownerTable.$inferSelect): OwnerDto => ({
   did: asDid(row.did),
   handle: row.handle,
+  handleCheckedAt: row.handleCheckedAt,
   avatarCid: row.avatarCid,
   description: row.description,
   displayName: row.displayName,
@@ -31,7 +32,7 @@ export interface IOwnerRepository {
   ) => Promise<OwnerDto>;
   updateProfile: (
     did: Did,
-    params: { handle: string | null; profile: ProfileDto | null },
+    params: { handle?: string | null; profile: ProfileDto | null },
   ) => Promise<OwnerDto | null>;
   updateHandle: (did: Did, handle: string | null) => Promise<OwnerDto | null>;
   updateAccountState: (did: Did, state: AccountStateDto) => Promise<void>;
@@ -69,6 +70,7 @@ export const ownerRepositoryFactory = ({
   async upsert(did, { handle, profile }) {
     const columns = {
       handle,
+      handleCheckedAt: new Date(),
       ...(profile !== undefined && profileColumns(profile)),
       updatedAt: new Date(),
     };
@@ -87,10 +89,14 @@ export const ownerRepositoryFactory = ({
   },
   async updateProfile(did, { handle, profile }) {
     return await db.transaction(async (tx) => {
-      await releaseHandle(tx, did, handle);
+      await releaseHandle(tx, did, handle ?? null);
       const [row] = await tx
         .update(ownerTable)
-        .set({ handle, ...profileColumns(profile), updatedAt: new Date() })
+        .set({
+          ...(handle !== undefined && { handle, handleCheckedAt: new Date() }),
+          ...profileColumns(profile),
+          updatedAt: new Date(),
+        })
         .where(eq(ownerTable.did, did))
         .returning();
       return row ? toOwnerDto(row) : null;
@@ -101,7 +107,7 @@ export const ownerRepositoryFactory = ({
       await releaseHandle(tx, did, handle);
       const [row] = await tx
         .update(ownerTable)
-        .set({ handle, updatedAt: new Date() })
+        .set({ handle, handleCheckedAt: new Date(), updatedAt: new Date() })
         .where(eq(ownerTable.did, did))
         .returning();
       return row ? toOwnerDto(row) : null;

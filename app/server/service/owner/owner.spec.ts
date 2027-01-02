@@ -192,6 +192,24 @@ describe("ownerService", () => {
       });
       expect(await ownerRepository.findByDid(asDid(owner.did))).toEqual(actual);
     });
+    test("ハンドルを確認してから1日以内なら、ハンドルを解決し直さない", async () => {
+      // arrange
+      const owner = await OwnerFactory.create({
+        handle: "old.example.com",
+        handleCheckedAt: new Date(),
+      });
+      // act
+      const actual = await ownerService.updateProfile(
+        asDid(owner.did),
+        profile,
+      );
+      // assert
+      expect(actual).toMatchObject({
+        handle: "old.example.com",
+        displayName: "新しい名前",
+      });
+      expect(identityResolver.resolve).not.toHaveBeenCalled();
+    });
     test("プロフィールがnullなら、プロフィールを空にする", async () => {
       // arrange
       const owner = await OwnerFactory.create({

@@ -14,6 +14,7 @@ const createOwner = (props: Partial<OwnerDto>): OwnerDto => ({
   description: null,
   displayName: null,
   handle: "example.com",
+  handleCheckedAt: null,
   active: true,
   status: null,
   createdAt: new Date(),
